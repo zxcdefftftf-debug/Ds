@@ -1,4 +1,4 @@
--- ZEBIN HUB | FIXED GUI TOGGLE (M)
+-- ZEBIN HUB | FULLY FIXED INTERFACE
 local CoreGui = game:GetService("CoreGui")
 local RunService = game:GetService("RunService")
 local Players = game:GetService("Players")
@@ -6,32 +6,29 @@ local UIS = game:GetService("UserInputService")
 local Camera = workspace.CurrentCamera
 local LocalPlayer = Players.LocalPlayer
 
--- GUI Setup
+-- GUI Container
 local ScreenGui = Instance.new("ScreenGui", CoreGui)
-ScreenGui.Name = "ZEBIN_GUI"
-ScreenGui.ResetOnSpawn = false
+ScreenGui.Name = "ZEBIN_MAIN"
 
+-- Login Frame
+local LoginFrame = Instance.new("Frame", ScreenGui)
+LoginFrame.Size = UDim2.new(0, 200, 0, 150); LoginFrame.Position = UDim2.new(0.5, -100, 0.5, -75)
+LoginFrame.BackgroundColor3 = Color3.fromRGB(20,20,20)
+local Input = Instance.new("TextBox", LoginFrame); Input.Size = UDim2.new(0, 180, 0, 40); Input.Position = UDim2.new(0, 10, 0, 20); Input.PlaceholderText = "Введите ключ"
+local CheckBtn = Instance.new("TextButton", LoginFrame); CheckBtn.Size = UDim2.new(0, 180, 0, 40); CheckBtn.Position = UDim2.new(0, 10, 0, 80); CheckBtn.Text = "Войти"
+
+-- Main Menu
 local MainFrame = Instance.new("Frame", ScreenGui)
 MainFrame.Size = UDim2.new(0, 200, 0, 250); MainFrame.Position = UDim2.new(0.5, -100, 0.5, -125)
 MainFrame.BackgroundColor3 = Color3.fromRGB(30,30,30); MainFrame.Visible = false
 
-local LoginFrame = Instance.new("Frame", ScreenGui)
-LoginFrame.Size = UDim2.new(0, 200, 0, 150); LoginFrame.Position = UDim2.new(0.5, -100, 0.5, -75)
-LoginFrame.BackgroundColor3 = Color3.fromRGB(20,20,20)
+local CloseBtn = Instance.new("TextButton", MainFrame); CloseBtn.Size = UDim2.new(0, 30, 0, 30); CloseBtn.Position = UDim2.new(1, -35, 0, 5)
+CloseBtn.Text = "X"; CloseBtn.BackgroundColor3 = Color3.fromRGB(200,0,0); CloseBtn.MouseButton1Click:Connect(function() MainFrame.Visible = false end)
 
-local Input = Instance.new("TextBox", LoginFrame); Input.Size = UDim2.new(0, 180, 0, 40); Input.Position = UDim2.new(0, 10, 0, 20); Input.PlaceholderText = "Ключ"
-local CheckBtn = Instance.new("TextButton", LoginFrame); CheckBtn.Size = UDim2.new(0, 180, 0, 40); CheckBtn.Position = UDim2.new(0, 10, 0, 80); CheckBtn.Text = "Войти"
-
--- Toggle Visibility with M
+-- Logic
 UIS.InputBegan:Connect(function(input, gpe)
-    if not gpe and input.KeyCode == Enum.KeyCode.M then
-        MainFrame.Visible = not MainFrame.Visible
-    end
+    if not gpe and input.KeyCode == Enum.KeyCode.M then MainFrame.Visible = not MainFrame.Visible end
 end)
-
--- Buttons
-local CloseBtn = Instance.new("TextButton", MainFrame); CloseBtn.Size = UDim2.new(0, 30, 0, 30); CloseBtn.Position = UDim2.new(1, -35, 0, 5); CloseBtn.Text = "X"; CloseBtn.BackgroundColor3 = Color3.fromRGB(200,0,0)
-CloseBtn.MouseButton1Click:Connect(function() MainFrame.Visible = false end)
 
 local Toggles = {ESP = false, Aimbot = false}
 local function CreateToggle(name, y)
@@ -70,3 +67,4 @@ RunService.RenderStepped:Connect(function()
         if closest then Camera.CFrame = CFrame.new(Camera.CFrame.Position, closest.Position) end
     end
 end)
+
